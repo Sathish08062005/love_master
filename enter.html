@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AFRIN ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    background-image: url("love.jpg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Dark overlay */
+body::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.35);
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+/* BIG AFRIN */
+.big-name {
+    position: absolute;
+    top: 20px;
+    left: 55%;
+    transform: translateX(-50%);
+    font-family: "Times New Roman", serif;
+    font-size: 110px;
+    font-weight: bold;
+    color: #ffd6f5;
+    text-shadow:
+        0 0 20px #ff4da6,
+        0 0 40px #ff1a8c,
+        0 0 60px #ff66cc,
+        3px 3px 0px #99004d;
+    animation: heartbeat 1.2s infinite;
+    z-index: 2;
+}
+
+@keyframes heartbeat {
+    0% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.1); }
+    100% { transform: translateX(-50%) scale(1); }
+}
+
+/* Romantic Line */
+.tagline {
+    position: absolute;
+    top: 150px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 15px;
+    color: #fff0f5;
+    text-shadow: 0 0 15px #ff66cc;
+    animation: fadeIn 3s infinite alternate;
+    z-index: 2;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0.6; }
+    to { opacity: 1; }
+}
+
+/* Floating AFRIN */
+.small {
+    position: absolute;
+    font-size: 28px;
+    color: #ffcce6;
+    text-shadow: 0 0 10px #ff4da6;
+    animation: float 12s linear infinite;
+    z-index: 2;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Rose Petals */
+.petal {
+    position: absolute;
+    top: -50px;
+    color: #ff4d6d;
+    font-size: 24px;
+    animation: fall linear infinite;
+    z-index: 2;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Navigation Buttons */
+.nav-btn {
+    position: fixed;
+    bottom: 30px;
+    padding: 14px 25px;
+    font-size: 18px;
+    background: #ff4da6;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    box-shadow: 0 0 20px #ff66cc;
+    z-index: 3;
+    animation: bounce 1.5s infinite;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: #ff1a8c;
+}
+
+/* Left and Right Position */
+.back-btn {
+    left: 30px;
+}
+
+.next-btn {
+    right: 30px;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="big-name">AFRIN ❤️</div>
+
+<div class="tagline">
+    Every Heartbeat Says Your Name
+</div>
+
+<!-- Floating AFRIN -->
+<div class="small" style="left:5%; animation-delay:0s;">AFRIN ❤️</div>
+<div class="small" style="left:20%; animation-delay:3s;">AFRIN ❤️</div>
+<div class="small" style="left:35%; animation-delay:6s;">AFRIN ❤️</div>
+<div class="small" style="left:50%; animation-delay:9s;">AFRIN ❤️</div>
+<div class="small" style="left:65%; animation-delay:2s;">AFRIN ❤️</div>
+<div class="small" style="left:80%; animation-delay:5s;">AFRIN ❤️</div>
+
+<!-- Falling Petals -->
+<div class="petal" style="left:10%; animation-duration:8s;">🌹</div>
+<div class="petal" style="left:25%; animation-duration:10s;">🌹</div>
+<div class="petal" style="left:40%; animation-duration:7s;">🌹</div>
+<div class="petal" style="left:55%; animation-duration:9s;">🌹</div>
+<div class="petal" style="left:70%; animation-duration:11s;">🌹</div>
+<div class="petal" style="left:85%; animation-duration:6s;">🌹</div>
+
+<!-- BACK BUTTON -->
+<a href="index.html" class="nav-btn back-btn">⬅ Back</a>
+
+<!-- NEXT BUTTON -->
+<a href="page2.html" class="nav-btn next-btn">Next ➜</a>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop autoplay>
+  <source src="heart.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* AUTO PLAY MUSIC */
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0.5;
+
+/* Ensure autoplay works on mobile */
+window.addEventListener("load", function () {
+    bgMusic.play().catch(() => {});
+});
+
+/* Stop music when leaving page */
+window.addEventListener("beforeunload", function () {
+    bgMusic.pause();
+    bgMusic.currentTime = 0;
+});
+</script>
+
+</body>
+</html>

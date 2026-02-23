@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Enter Your Love ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("love.jpg.jpg");
+    background-size: cover;
+    background-position: center;
+    font-family: "Times New Roman", serif;
+}
+
+/* Dark overlay */
+body::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+/* Center Box */
+.box {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 182, 193, 0.15);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 30px #ff4da6;
+}
+
+/* Title */
+.title {
+    font-size: 40px;
+    color: #ffd6f5;
+    text-shadow: 0 0 20px #ff66cc;
+    margin-bottom: 20px;
+}
+
+/* Input */
+input {
+    padding: 12px;
+    width: 250px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    text-align: center;
+}
+
+/* Enter Button */
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: #ff4da6;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff1a8c;
+}
+
+/* Error Message */
+.error {
+    margin-top: 15px;
+    color: white;
+    font-size: 16px;
+}
+
+/* NEXT BUTTON - Bottom Right */
+.next-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    padding: 14px 25px;
+    font-size: 18px;
+    background: #ff4da6;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    box-shadow: 0 0 20px #ff66cc;
+    opacity: 0.5;
+    pointer-events: none;
+    transition: 0.3s;
+    z-index: 3;
+}
+
+/* Enabled style */
+.next-btn.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.next-btn:hover {
+    background: #ff1a8c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <div class="title">Enter Your Name ❤️</div>
+    
+    <input type="text" id="nameInput" placeholder="Type Your Name...">
+    <br>
+    <button onclick="checkName()">Enter</button>
+    
+    <div class="error" id="errorMsg"></div>
+</div>
+
+<!-- NEXT BUTTON -->
+<a href="enter.html" id="nextBtn" class="next-btn">Next ➜</a>
+
+<script>
+function checkName(){
+    const name = document.getElementById("nameInput").value.trim().toLowerCase();
+    const nextBtn = document.getElementById("nextBtn");
+
+    if(name === "afrin"){
+        document.getElementById("errorMsg").innerText = "Correct Name ❤️";
+        nextBtn.classList.add("active");   // Enable button
+    }else{
+        document.getElementById("errorMsg").innerText = "Only Special Name Allowed ❤️";
+        nextBtn.classList.remove("active"); // Disable again
+    }
+}
+</script>
+
+</body>
+</html>

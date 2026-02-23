@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Our Love Memories 💕</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:"Times New Roman",serif;
+    
+    /* Romantic Love Background */
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255,105,180,0.4), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255,20,147,0.4), transparent 40%),
+        linear-gradient(to bottom, #ff9a9e, #fad0c4);
+}
+
+/* Main Board */
+.board{
+    position:relative;
+    width:100%;
+    height:100%;
+}
+
+/* Decorative Top Wire Bar */
+.top-wire{
+    position:absolute;
+    top:60px;
+    left:5%;
+    width:90%;
+    height:4px;
+    background:#111;
+    border-radius:5px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.6);
+}
+
+/* LOVE Metal Word */
+.love-text{
+    position:absolute;
+    top:300px;
+    right:1%;
+    font-size:200px;
+    font-family: "Brush Script MT", cursive;
+    color:#111;
+    letter-spacing:5px;
+    text-shadow:
+        2px 2px 0px #000,
+        -2px -2px 0px #000;
+}
+
+/* Wire */
+.wire{
+    position:absolute;
+    width:2px;
+    background:#222;
+}
+
+/* Clip */
+.clip{
+    position:absolute;
+    width:20px;
+    height:16px;
+    background:#d35400;
+    border-radius:3px;
+    box-shadow:0 3px 5px rgba(0,0,0,0.5);
+}
+
+/* Photo */
+.photo{
+    position:absolute;
+    width:150px;
+    background:white;
+    padding:10px;
+    box-shadow:0 15px 25px rgba(0,0,0,0.6);
+}
+
+.photo img{
+    width:100%;
+    height:120px;
+    object-fit:cover;
+}
+
+/* ===== TOP ROW ===== */
+.w1{ left:18%; top:64px; height:120px; }
+.c1{ left:17%; top:184px; }
+.p1{ left:12%; top:204px; transform:rotate(-8deg); }
+
+.w2{ left:32%; top:64px; height:120px; }
+.c2{ left:31%; top:184px; }
+.p2{ left:26%; top:204px; transform:rotate(6deg); }
+
+.w3{ left:46%; top:64px; height:120px; }
+.c3{ left:45%; top:184px; }
+.p3{ left:40%; top:204px; transform:rotate(-5deg); }
+
+.w4{ left:60%; top:64px; height:120px; }
+.c4{ left:59%; top:184px; }
+.p4{ left:54%; top:204px; transform:rotate(7deg); }
+
+.w5{ left:74%; top:64px; height:120px; }
+.c5{ left:73%; top:184px; }
+.p5{ left:68%; top:204px; transform:rotate(-6deg); }
+
+/* ===== BOTTOM ROW ===== */
+.w6{ left:25%; top:350px; height:120px; }
+.c6{ left:24%; top:470px; }
+.p6{ left:20%; top:490px; transform:rotate(8deg); }
+
+.w7{ left:40%; top:350px; height:120px; }
+.c7{ left:39%; top:470px; }
+.p7{ left:35%; top:490px; transform:rotate(-7deg); }
+
+.w8{ left:55%; top:350px; height:120px; }
+.c8{ left:54%; top:470px; }
+.p8{ left:50%; top:490px; transform:rotate(6deg); }
+
+.w9{ left:70%; top:350px; height:120px; }
+.c9{ left:69%; top:470px; }
+.p9{ left:65%; top:490px; transform:rotate(-5deg); }
+
+/* Navigation Buttons */
+.back-btn{
+    position:absolute;
+    bottom:20px;
+    left:30px;
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff4da6;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 15px #ff1a75;
+}
+
+.next-btn{
+    position:absolute;
+    bottom:20px;
+    right:30px;
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff4da6;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 15px #ff1a75;
+}
+
+.back-btn:hover,
+.next-btn:hover{
+    background:#ff1a75;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="board">
+
+<div class="top-wire"></div>
+
+<div class="love-text">Love</div>
+
+<!-- Wires -->
+<div class="wire w1"></div>
+<div class="wire w2"></div>
+<div class="wire w3"></div>
+<div class="wire w4"></div>
+<div class="wire w5"></div>
+<div class="wire w6"></div>
+<div class="wire w7"></div>
+<div class="wire w8"></div>
+<div class="wire w9"></div>
+
+<!-- Clips -->
+<div class="clip c1"></div>
+<div class="clip c2"></div>
+<div class="clip c3"></div>
+<div class="clip c4"></div>
+<div class="clip c5"></div>
+<div class="clip c6"></div>
+<div class="clip c7"></div>
+<div class="clip c8"></div>
+<div class="clip c9"></div>
+
+<!-- Photos -->
+<div class="photo p1"><img src="photo1.jpg"></div>
+<div class="photo p2"><img src="photo2.jpg"></div>
+<div class="photo p3"><img src="photo3.jpg"></div>
+<div class="photo p4"><img src="photo4.jpg"></div>
+<div class="photo p5"><img src="photo5.jpg"></div>
+<div class="photo p6"><img src="photo6.jpg"></div>
+<div class="photo p7"><img src="photo7.jpg"></div>
+<div class="photo p8"><img src="photo8.jpg"></div>
+<div class="photo p9"><img src="photo9.jpg"></div>
+
+<button class="back-btn" onclick="back()">⬅ Back</button>
+<button class="next-btn" onclick="next()">Next ➡</button>
+
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop autoplay>
+  <source src="kadhal.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function back(){
+    window.location.href="page2.html";
+}
+function next(){
+    window.location.href="page4.html";
+}
+
+/* AUTO PLAY MUSIC */
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0.5;
+
+window.addEventListener("load", function () {
+    bgMusic.play().catch(() => {});
+});
+
+/* Stop when leaving page */
+window.addEventListener("beforeunload", function () {
+    bgMusic.pause();
+    bgMusic.currentTime = 0;
+});
+</script>
+
+</body>
+</html>

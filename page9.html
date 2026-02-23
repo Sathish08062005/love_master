@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Love Puzzle 💖</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:"Times New Roman", serif;
+    text-align:center;
+
+    background: url("background.jpg") no-repeat center center fixed;
+    background-size:110% auto;
+    background-color: #000;
+}
+
+/* Puzzle container */
+#puzzleContainer{
+    margin-top:50px;
+    margin-left:150px;
+    text-align:left;
+}
+
+.piece{
+    width:150px;
+    height:150px;
+    display:inline-block;
+    background-image:url("puzzle.jpg");
+    background-size:300px 300px;
+    cursor:pointer;
+    border:2px solid white;
+}
+
+/* Love screen */
+#loveScreen{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: linear-gradient(to bottom, #ff4d6d, #ff99cc);
+    color:white;
+}
+
+/* Image above love text */
+#topImage{
+    position:absolute;
+    top:6%;
+    left:50%;
+    transform:translateX(-50%);
+    width:150px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(255,255,255,0.6);
+}
+
+#loveText{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:70px;
+    animation:pulse 2s infinite;
+    text-shadow:
+        0 0 20px #ffffff,
+        0 0 40px #ff1e75,
+        0 0 60px #ff4da6,
+        0 0 80px #ff99cc;
+}
+
+@keyframes pulse{
+    0%{ transform:translate(-50%,-50%) scale(1); }
+    50%{ transform:translate(-50%,-50%) scale(1.08); }
+    100%{ transform:translate(-50%,-50%) scale(1); }
+}
+
+#question{
+    position:absolute;
+    bottom:140px;
+    width:100%;
+    font-size:30px;
+}
+
+.btn{
+    padding:12px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    position:absolute;
+}
+
+#yesBtn{
+    bottom:60px;
+    left:40%;
+    background:green;
+    color:white;
+}
+
+#noBtn{
+    bottom:60px;
+    left:55%;
+    background:red;
+    color:white;
+}
+
+#backBtn{
+    position:fixed;
+    bottom:20px;
+    left:20px;
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+}
+
+#finalScreen{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:url("background.jpg");
+    background-size:cover;
+    text-align:center;
+}
+
+#finalText{
+    position:absolute;
+    top:45%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:70px;
+    color:white;
+    animation:pulse 2s infinite;
+    text-shadow:
+        0 0 20px #ffffff,
+        0 0 40px #ff1e75,
+        0 0 60px #ff4da6;
+}
+
+#finalBackBtn{
+    position:absolute;
+    bottom:80px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:12px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d6d;
+    color:black;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(255,255,255,0.7);
+}
+
+/* 🔥 ADDED ONLY THIS (Same Background Continue) */
+#loveScreen{
+    background: transparent !important;
+}
+</style>
+</head>
+<body>
+
+<h2 id="puzzleTitle" style="color:white;">Solve The Puzzle 🧩</h2>
+
+<div id="puzzleContainer">
+    <div class="piece" style="background-position:0 0" onclick="solve()"></div>
+    <div class="piece" style="background-position:-150px 0" onclick="solve()"></div><br>
+    <div class="piece" style="background-position:0 -150px" onclick="solve()"></div>
+    <div class="piece" style="background-position:-150px -150px" onclick="solve()"></div>
+</div>
+
+<div id="loveScreen">
+
+    <img src="1.jpg" id="topImage">
+
+    <div id="loveText">I LOVE YOU AFRIN ❤️</div>
+    <div id="question">Do You Love Me?</div>
+
+    <button class="btn" id="yesBtn" onclick="showFinal()">YES ❤️</button>
+    <button class="btn" id="noBtn">NO 💔</button>
+
+    <button id="backBtn" onclick="goBack()">⬅ Back</button>
+
+</div>
+
+<div id="finalScreen">
+    <div id="finalText">I LOVE YOU TOO CHELLAM 🫂</div>
+    <button id="finalBackBtn" onclick="goBackPage()">⬅ Back</button>
+</div>
+
+<!-- 🎵 BACKGROUND MUSIC ADDED ONLY -->
+<audio autoplay loop hidden>
+    <source src="puzzlebgm.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function solve(){
+    document.getElementById("puzzleContainer").style.display="none";
+    document.getElementById("puzzleTitle").style.display="none";
+    document.getElementById("loveScreen").style.display="block";
+}
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", ()=>{
+    let x = Math.random() * (window.innerWidth - 150);
+    let y = Math.random() * (window.innerHeight - 150);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+function showFinal(){
+    document.getElementById("loveScreen").style.display="none";
+    document.getElementById("finalScreen").style.display="block";
+}
+
+function goBack(){
+    window.location.href="page8.html";
+}
+
+function goBackPage(){
+    window.location.href="page8.html";
+}
+
+</script>
+
+</body>
+</html>

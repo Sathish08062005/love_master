@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Secret Proposal 💍</title>
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:"Times New Roman", serif;
+    text-align:center;
+    height:100vh;
+    overflow:hidden;
+
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255,105,180,0.4), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255,20,147,0.4), transparent 40%),
+        linear-gradient(to bottom, #ff9a9e, #fad0c4);
+}
+
+#codeInput{
+    padding:15px;
+    font-size:18px;
+    border-radius:10px;
+    border:2px solid #ff4d6d;
+    margin-top:50px;
+    width:250px;
+}
+
+#ringContainer{
+    font-size:180px;
+    display:none;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    animation: ringRotate 3s linear infinite;
+    text-shadow:
+        0 0 20px #ffffff,
+        0 0 40px #ff4da6,
+        0 0 60px #ff1e75;
+}
+
+@keyframes ringRotate {
+    0% { transform: translate(-50%, -50%) rotateY(0deg); }
+    100% { transform: translate(-50%, -50%) rotateY(-360deg); }
+}
+
+#acceptBtn{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+    position:fixed;
+    bottom:40px;
+    left:50%;
+    transform:translateX(-50%);
+    display:none;
+    box-shadow:0 0 15px rgba(255,0,128,0.5);
+}
+#acceptBtn:hover{
+    box-shadow:0 0 25px rgba(255,0,128,0.8);
+}
+
+.back-btn, .next-btn{
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d6d;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    position:fixed;
+    bottom:20px;
+    box-shadow:0 0 15px rgba(255,0,128,0.3);
+    transition:0.3s;
+}
+.back-btn{ left:30px; }
+.next-btn{ right:30px; }
+.back-btn:hover, .next-btn:hover{
+    background:#ff1e4d;
+}
+
+#thankYouMsg{
+    font-size:60px;
+    color:#111;
+    display:none;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    text-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+}
+
+.smallThank{
+    position:absolute;
+    font-size:20px;
+    color:#ff1a75;
+    pointer-events:none;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    0% { transform: translateY(100vh); opacity:0; }
+    10% { opacity:1; }
+    100% { transform: translateY(-50px); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<h1>Enter Secret Code 💖</h1>
+
+<input type="text" id="codeInput" placeholder="Type Secret Code"/>
+
+<div id="ringContainer">💍</div>
+
+<button id="acceptBtn">Accept 💍</button>
+
+<div id="thankYouMsg">Thank You Chellam 💖</div>
+
+<button class="back-btn" onclick="back()">⬅ Back</button>
+<button class="next-btn" onclick="next()">Next ➡</button>
+
+<!-- 🎵 BACKGROUND MUSIC ADDED -->
+<audio autoplay loop hidden>
+    <source src="proposalbgm.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const secret = "Afrin";
+const input = document.getElementById("codeInput");
+const ringContainer = document.getElementById("ringContainer");
+const acceptBtn = document.getElementById("acceptBtn");
+const thankYouMsg = document.getElementById("thankYouMsg");
+
+input.addEventListener("keyup", function(e){
+    if(e.key === "Enter"){
+        checkCode();
+    }
+});
+
+function checkCode(){
+    const value = input.value.trim().toLowerCase();
+    if(value === secret.toLowerCase()){
+        ringContainer.style.display = "block";
+        input.style.display = "none";
+        acceptBtn.style.display = "block";
+    } else {
+        alert("Wrong code! 💔");
+    }
+}
+
+function createSmallThank(){
+    const small = document.createElement("div");
+    small.classList.add("smallThank");
+    small.textContent = "Thank You Chellam 💖";
+    small.style.left = Math.random() * window.innerWidth + "px";
+    small.style.fontSize = (12 + Math.random()*15) + "px";
+    small.style.animationDuration = (4 + Math.random()*3) + "s";
+    document.body.appendChild(small);
+    setTimeout(() => { small.remove(); }, 7000);
+}
+
+acceptBtn.addEventListener("click", function(){
+    ringContainer.style.display = "none";
+    acceptBtn.style.display = "none";
+    thankYouMsg.style.display = "block";
+    setInterval(createSmallThank, 300);
+});
+
+function back(){ window.location.href="page4.html"; }
+function next(){ window.location.href="page6.html"; }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Forever ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:"Times New Roman", serif;
+
+    background: radial-gradient(circle at bottom, #000000, #020111, #000000);
+
+    color:white;
+    text-align:center;
+}
+
+/* Stars */
+.star{
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{ opacity:0.2; }
+    to{ opacity:1; }
+}
+
+/* Shooting star */
+.shooting{
+    position:absolute;
+    width:2px;
+    height:80px;
+    background:linear-gradient(white, transparent);
+    transform:rotate(45deg);
+    animation: shoot 3s linear infinite;
+}
+
+@keyframes shoot{
+    0%{
+        top:-10%;
+        left:110%;
+        opacity:1;
+    }
+    100%{
+        top:110%;
+        left:-10%;
+        opacity:0;
+    }
+}
+
+/* Center container */
+.center{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+/* Main message */
+#mainMsg{
+    font-size:40px;
+    opacity:0;
+    transition:3s;
+}
+
+/* Forever text */
+#forever{
+    font-size:80px;
+    margin-top:20px;
+    opacity:0;
+    transition:3s;
+    color:#ff66cc;
+    text-shadow:0 0 20px #ff1e75, 0 0 40px #ff4da6;
+}
+
+/* Navigation Buttons */
+.nav-btn{
+    position:fixed;
+    bottom:30px;
+    padding:12px 25px;
+    font-size:18px;
+    background:#ff4d6d;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    box-shadow:0 0 15px rgba(255,0,128,0.5);
+    transition:0.3s;
+}
+
+.nav-btn:hover{
+    background:#ff1e4d;
+    box-shadow:0 0 25px rgba(255,0,128,0.8);
+}
+
+.back-btn{
+    left:30px;
+}
+
+.next-btn{
+    right:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="center">
+    <div id="mainMsg">In every universe… I would still choose you Afrin💖</div>
+    <div id="forever">FOREVER ❤️</div>
+</div>
+
+<!-- ⬅ Back Button -->
+<a href="page5.html" class="nav-btn back-btn">⬅ Back</a>
+
+<!-- ➡ Next Button -->
+<a href="page7.html" class="nav-btn next-btn">Next ➜</a>
+
+<script>
+
+/* Create stars */
+for(let i=0;i<200;i++){
+    let star = document.createElement("div");
+    star.classList.add("star");
+    star.style.width = star.style.height = Math.random()*3 + "px";
+    star.style.top = Math.random()*100 + "%";
+    star.style.left = Math.random()*100 + "%";
+    star.style.animationDuration = (1+Math.random()*3) + "s";
+    document.body.appendChild(star);
+}
+
+/* Create shooting stars */
+for(let i=0;i<3;i++){
+    let shoot = document.createElement("div");
+    shoot.classList.add("shooting");
+    shoot.style.animationDelay = i*4 + "s";
+    document.body.appendChild(shoot);
+}
+
+/* Show text slowly */
+setTimeout(()=>{
+    document.getElementById("mainMsg").style.opacity="1";
+},2000);
+
+setTimeout(()=>{
+    document.getElementById("forever").style.opacity="1";
+},5000);
+
+</script>
+
+</body>
+</html>
